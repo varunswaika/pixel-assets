@@ -1,0 +1,185 @@
+{
+ "frame": "x, y, w, h of frame 0",
+ "sprites": {
+  "project-chess-engine": [
+   2,
+   2,
+   320,
+   160
+  ],
+  "project-direction-based-improved-ant-based-routing-algorithm": [
+   324,
+   2,
+   320,
+   160
+  ],
+  "project-net-visual": [
+   646,
+   2,
+   320,
+   160
+  ],
+  "project-neural-network-aided-kalman-filter-to-maximize-accuracy": [
+   2,
+   164,
+   320,
+   160
+  ],
+  "project-proof-assistant": [
+   324,
+   164,
+   320,
+   160
+  ],
+  "project-quantum-key-exchange": [
+   646,
+   164,
+   320,
+   160
+  ],
+  "project-secure-wireless-smart-car-door-unlocking-system": [
+   2,
+   326,
+   320,
+   160
+  ],
+  "project-traffic-signals": [
+   324,
+   326,
+   320,
+   160
+  ],
+  "project-vector-based-color-image-quantization": [
+   646,
+   326,
+   320,
+   160
+  ],
+  "project-visual-algorithms": [
+   2,
+   488,
+   320,
+   160
+  ],
+  "atlas-networks": [
+   324,
+   576,
+   120,
+   72
+  ],
+  "atlas-security": [
+   446,
+   576,
+   120,
+   72
+  ],
+  "atlas-theory": [
+   568,
+   576,
+   120,
+   72
+  ],
+  "atlas-verification": [
+   690,
+   576,
+   120,
+   72
+  ],
+  "atlas-logic": [
+   812,
+   576,
+   120,
+   72
+  ],
+  "atlas-maths": [
+   2,
+   650,
+   120,
+   72
+  ],
+  "atlas-probability": [
+   124,
+   650,
+   120,
+   72
+  ],
+  "atlas-algorithms": [
+   246,
+   650,
+   120,
+   72
+  ],
+  "atlas-programming": [
+   368,
+   650,
+   120,
+   72
+  ],
+  "atlas-systems": [
+   490,
+   650,
+   120,
+   72
+  ],
+  "atlas-distributed": [
+   612,
+   650,
+   120,
+   72
+  ],
+  "atlas-quantum": [
+   734,
+   650,
+   120,
+   72
+  ],
+  "art-chess-engine": [
+   856,
+   666,
+   96,
+   56
+  ],
+  "art-huffman": [
+   2,
+   724,
+   96,
+   56
+  ],
+  "art-fog-scheduling": [
+   100,
+   724,
+   96,
+   56
+  ],
+  "art-net-visual": [
+   198,
+   724,
+   96,
+   56
+  ],
+  "art-quantum-key-exchange": [
+   296,
+   724,
+   96,
+   56
+  ],
+  "art-traffic-signals": [
+   394,
+   724,
+   96,
+   56
+  ],
+  "art-toc": [
+   492,
+   724,
+   96,
+   56
+  ],
+  "art-visual-algorithms": [
+   590,
+   724,
+   96,
+   56
+  ]
+ }
+}

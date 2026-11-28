@@ -1,0 +1,333 @@
+[
+ {
+  "hex": "#5a3a22",
+  "name": "outline",
+  "from": "website"
+ },
+ {
+  "hex": "#3b2a1a",
+  "name": "ink",
+  "from": "website"
+ },
+ {
+  "hex": "#8a5a34",
+  "name": "brown",
+  "from": "website"
+ },
+ {
+  "hex": "#c4875a",
+  "name": "wood",
+  "from": "website"
+ },
+ {
+  "hex": "#e2c08c",
+  "name": "tan",
+  "from": "website"
+ },
+ {
+  "hex": "#fff3d6",
+  "name": "cream",
+  "from": "website"
+ },
+ {
+  "hex": "#fffdf2",
+  "name": "near-white",
+  "from": "website"
+ },
+ {
+  "hex": "#fff0a0",
+  "name": "butter",
+  "from": "website"
+ },
+ {
+  "hex": "#ffd23f",
+  "name": "sunflower",
+  "from": "website"
+ },
+ {
+  "hex": "#f2a922",
+  "name": "deep-sunflower",
+  "from": "website"
+ },
+ {
+  "hex": "#d98a2b",
+  "name": "amber",
+  "from": "website"
+ },
+ {
+  "hex": "#ffd2b8",
+  "name": "peach",
+  "from": "website"
+ },
+ {
+  "hex": "#f58a5c",
+  "name": "coral",
+  "from": "website"
+ },
+ {
+  "hex": "#ffb8cb",
+  "name": "baby-pink",
+  "from": "website"
+ },
+ {
+  "hex": "#f49ab4",
+  "name": "pink",
+  "from": "website"
+ },
+ {
+  "hex": "#d9668a",
+  "name": "rose",
+  "from": "website"
+ },
+ {
+  "hex": "#d6eef8",
+  "name": "pale-sky",
+  "from": "website"
+ },
+ {
+  "hex": "#a9d8ef",
+  "name": "baby-blue",
+  "from": "website"
+ },
+ {
+  "hex": "#7fb6e0",
+  "name": "blue",
+  "from": "website"
+ },
+ {
+  "hex": "#4f86c6",
+  "name": "deep-blue",
+  "from": "website"
+ },
+ {
+  "hex": "#34557a",
+  "name": "night",
+  "from": "website"
+ },
+ {
+  "hex": "#223a56",
+  "name": "deep-night",
+  "from": "website"
+ },
+ {
+  "hex": "#d4f5e9",
+  "name": "pale-mint",
+  "from": "website"
+ },
+ {
+  "hex": "#a6e3cf",
+  "name": "mint",
+  "from": "website"
+ },
+ {
+  "hex": "#6fcfb5",
+  "name": "mid-mint",
+  "from": "website"
+ },
+ {
+  "hex": "#3fa893",
+  "name": "teal",
+  "from": "website"
+ },
+ {
+  "hex": "#c8e6a0",
+  "name": "pale-grass",
+  "from": "website"
+ },
+ {
+  "hex": "#9fd07a",
+  "name": "grass",
+  "from": "website"
+ },
+ {
+  "hex": "#6fb35e",
+  "name": "mid-grass",
+  "from": "website"
+ },
+ {
+  "hex": "#3f8a4e",
+  "name": "deep-grass",
+  "from": "website"
+ },
+ {
+  "hex": "#2f6248",
+  "name": "forest",
+  "from": "website"
+ },
+ {
+  "hex": "#c9e7ec",
+  "name": "pale-aqua",
+  "from": "website",
+  "alias": "sky1"
+ },
+ {
+  "hex": "#eef3d4",
+  "name": "pale-sage",
+  "from": "website",
+  "alias": "sky2"
+ },
+ {
+  "hex": "#fff3bf",
+  "name": "pale-lemon",
+  "from": "website",
+  "alias": "sky3"
+ },
+ {
+  "hex": "#ffe596",
+  "name": "lemon",
+  "from": "website",
+  "alias": "sky4"
+ },
+ {
+  "hex": "#ffd36e",
+  "name": "marigold",
+  "from": "website",
+  "alias": "sky5"
+ },
+ {
+  "hex": "#fff0b0",
+  "name": "soft-butter",
+  "from": "website",
+  "alias": "sky6"
+ },
+ {
+  "hex": "#fffbe6",
+  "name": "sunlight",
+  "from": "website",
+  "alias": "sun"
+ },
+ {
+  "hex": "#7a4824",
+  "name": "dark-wood",
+  "from": "website",
+  "alias": "d0"
+ },
+ {
+  "hex": "#b97a3c",
+  "name": "caramel",
+  "from": "website",
+  "alias": "d1"
+ },
+ {
+  "hex": "#fffaea",
+  "name": "ivory",
+  "from": "website",
+  "alias": "b0"
+ },
+ {
+  "hex": "#f6dc9a",
+  "name": "straw",
+  "from": "website",
+  "alias": "b1"
+ },
+ {
+  "hex": "#ecc878",
+  "name": "wheat",
+  "from": "website",
+  "alias": "b2"
+ },
+ {
+  "hex": "#f7eed3",
+  "name": "linen",
+  "from": "website",
+  "alias": "w1"
+ },
+ {
+  "hex": "#ddc89c",
+  "name": "sand",
+  "from": "website",
+  "alias": "w2"
+ },
+ {
+  "hex": "#8a5530",
+  "name": "chestnut",
+  "from": "website",
+  "alias": "p0"
+ },
+ {
+  "hex": "#5a341c",
+  "name": "dark-chestnut",
+  "from": "website",
+  "alias": "p1"
+ },
+ {
+  "hex": "#b6f2df",
+  "name": "seafoam",
+  "from": "website",
+  "alias": "m0"
+ },
+ {
+  "hex": "#effff8",
+  "name": "mint-white",
+  "from": "website",
+  "alias": "m1"
+ },
+ {
+  "hex": "#86d6c4",
+  "name": "sea-green",
+  "from": "website",
+  "alias": "m2"
+ },
+ {
+  "hex": "#ec6f98",
+  "name": "raspberry",
+  "from": "website",
+  "alias": "pr"
+ },
+ {
+  "hex": "#4a2c18",
+  "name": "espresso",
+  "from": "website",
+  "alias": "s2"
+ },
+ {
+  "hex": "#24180c",
+  "name": "deep-ink",
+  "from": "varun-ui",
+  "alias": "inkDeep"
+ },
+ {
+  "hex": "#fff6df",
+  "name": "paper",
+  "from": "varun-ui",
+  "alias": "paper"
+ },
+ {
+  "hex": "#f7c234",
+  "name": "mid-sunflower",
+  "from": "varun-ui",
+  "alias": "sunflowerMid"
+ },
+ {
+  "hex": "#f0cf9c",
+  "name": "biscuit",
+  "from": "varun-ui",
+  "alias": "wood1"
+ },
+ {
+  "hex": "#c98f55",
+  "name": "toffee",
+  "from": "varun-ui",
+  "alias": "wood3"
+ },
+ {
+  "hex": "#140c05",
+  "name": "dark-piece-outline",
+  "from": "chess"
+ },
+ {
+  "hex": "#9a6d44",
+  "name": "dark-piece-lit",
+  "from": "chess"
+ },
+ {
+  "hex": "#4f3622",
+  "name": "dark-piece-face",
+  "from": "chess"
+ },
+ {
+  "hex": "#5b7fd0",
+  "name": "board-blue",
+  "from": "website"
+ }
+]

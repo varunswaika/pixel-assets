@@ -1,0 +1,83 @@
+{
+ "frame": "x, y, w, h of frame 0",
+ "sprites": {
+  "light-king": [
+   2,
+   2,
+   16,
+   16
+  ],
+  "light-queen": [
+   20,
+   2,
+   16,
+   16
+  ],
+  "light-rook": [
+   38,
+   2,
+   16,
+   16
+  ],
+  "light-bishop": [
+   56,
+   2,
+   16,
+   16
+  ],
+  "light-knight": [
+   2,
+   20,
+   16,
+   16
+  ],
+  "light-pawn": [
+   20,
+   20,
+   16,
+   16
+  ],
+  "dark-king": [
+   38,
+   20,
+   16,
+   16
+  ],
+  "dark-queen": [
+   56,
+   20,
+   16,
+   16
+  ],
+  "dark-rook": [
+   2,
+   38,
+   16,
+   16
+  ],
+  "dark-bishop": [
+   20,
+   38,
+   16,
+   16
+  ],
+  "dark-knight": [
+   38,
+   38,
+   16,
+   16
+  ],
+  "dark-pawn": [
+   56,
+   38,
+   16,
+   16
+  ],
+  "valley-knight": [
+   2,
+   56,
+   11,
+   12
+  ]
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "frame": "x, y, w, h of frame 0",
+ "sprites": {
+  "diffie-hellman": [
+   2,
+   2,
+   16,
+   16
+  ],
+  "one-time-pad": [
+   20,
+   2,
+   16,
+   16
+  ],
+  "public-key-cryptography": [
+   38,
+   2,
+   16,
+   16
+  ],
+  "hash-functions": [
+   56,
+   2,
+   16,
+   16
+  ],
+  "tls": [
+   74,
+   2,
+   16,
+   16
+  ],
+  "rolling-code": [
+   92,
+   2,
+   16,
+   16
+  ],
+  "qubit-measurement": [
+   110,
+   2,
+   16,
+   16
+  ],
+  "no-cloning": [
+   128,
+   2,
+   16,
+   16
+  ],
+  "bb84": [
+   2,
+   20,
+   16,
+   16
+  ],
+  "intercept-resend": [
+   20,
+   20,
+   16,
+   16
+  ],
+  "privacy-amplification": [
+   38,
+   20,
+   16,
+   16
+  ],
+  "cia-triad": [
+   56,
+   20,
+   16,
+   16
+  ],
+  "threat": [
+   74,
+   20,
+   16,
+   16
+  ],
+  "vulnerability": [
+   92,
+   20,
+   16,
+   16
+  ],
+  "exploit": [
+   110,
+   20,
+   16,
+   16
+  ],
+  "attack-surface": [
+   128,
+   20,
+   16,
+   16
+  ],
+  "authentication": [
+   2,
+   38,
+   16,
+   16
+  ],
+  "authorisation": [
+   20,
+   38,
+   16,
+   16
+  ],
+  "encryption": [
+   38,
+   38,
+   16,
+   16
+  ],
+  "encoding": [
+   56,
+   38,
+   16,
+   16
+  ],
+  "symmetric-encryption": [
+   74,
+   38,
+   16,
+   16
+  ],
+  "message-authentication-code": [
+   92,
+   38,
+   16,
+   16
+  ],
+  "digital-signature": [
+   110,
+   38,
+   16,
+   16
+  ],
+  "certificate": [
+   128,
+   38,
+   16,
+   16
+  ],
+  "man-in-the-middle": [
+   2,
+   56,
+   16,
+   16
+  ],
+  "cross-site-scripting": [
+   20,
+   56,
+   16,
+   16
+  ],
+  "cross-site-request-forgery": [
+   38,
+   56,
+   16,
+   16
+  ],
+  "sql-injection": [
+   56,
+   56,
+   16,
+   16
+  ],
+  "buffer-overflow": [
+   74,
+   56,
+   16,
+   16
+  ],
+  "least-privilege": [
+   92,
+   56,
+   16,
+   16
+  ],
+  "defence-in-depth": [
+   110,
+   56,
+   16,
+   16
+  ],
+  "zero-trust": [
+   128,
+   56,
+   16,
+   16
+  ],
+  "phishing": [
+   2,
+   74,
+   16,
+   16
+  ],
+  "malware": [
+   20,
+   74,
+   16,
+   16
+  ],
+  "cve": [
+   38,
+   74,
+   16,
+   16
+  ],
+  "cvss": [
+   56,
+   74,
+   16,
+   16
+  ],
+  "salt": [
+   74,
+   74,
+   16,
+   16
+  ],
+  "password-hashing": [
+   92,
+   74,
+   16,
+   16
+  ],
+  "brute-force-attack": [
+   110,
+   74,
+   16,
+   16
+  ],
+  "avalanche-effect": [
+   128,
+   74,
+   16,
+   16
+  ],
+  "json-web-token": [
+   2,
+   92,
+   16,
+   16
+  ],
+  "firewall": [
+   20,
+   92,
+   16,
+   16
+  ],
+  "rate-limiting": [
+   38,
+   92,
+   16,
+   16
+  ],
+  "denial-of-service": [
+   56,
+   92,
+   16,
+   16
+  ],
+  "toctou": [
+   74,
+   92,
+   16,
+   16
+  ]
+ }
+}
