@@ -12,9 +12,9 @@
  *
  * Usage: node scripts/export.ts   (make export)
  * Each source is a git checkout and a ref, from the environment:
- *   CHESS=~/Personal/projects/chess       CHESS_REF=HEAD
- *   DOTFILES=~/Personal/projects/dotfiles DOTFILES_REF=HEAD
- *   VARUN_UI=~/Personal/projects/varun-ui VARUN_UI_REF=HEAD
+ *   CHESS=../chess       CHESS_REF=HEAD
+ *   DOTFILES=../dotfiles DOTFILES_REF=HEAD
+ *   VARUN_UI=../varun-ui VARUN_UI_REF=HEAD
  *
  * The website is private, so where its art lives is not written here. It
  * comes from export.local.json (gitignored), shaped like this:
@@ -29,7 +29,7 @@ import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { registerHooks } from "node:module"
 import { homedir, tmpdir } from "node:os"
-import { join } from "node:path"
+import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { encodePng, hex, word, type Image } from "./lib/png.ts"
 import { noPurple } from "./lib/palette.ts"
@@ -50,7 +50,7 @@ const work = mkdtempSync(join(process.env.TMPDIR || tmpdir(), "pixel-export-"))
 process.on("exit", () => rmSync(work, { recursive: true, force: true }))
 
 function source(name: string, env: string, path: string, ref: string, paths: string[]): Source {
-  const repo = process.env[env] || path.replace(/^~/, HOME)
+  const repo = process.env[env] || resolve(ROOT, path.replace(/^~/, HOME))
   const commit = execFileSync("git", ["-C", repo, "rev-parse", `${process.env[`${env}_REF`] || ref}^{commit}`], {
     encoding: "utf8",
   }).trim()
@@ -65,9 +65,9 @@ function source(name: string, env: string, path: string, ref: string, paths: str
 const W: { repo: string; ref: string; archive: string[]; alias: string; banners: string; modules: Record<string, string> } =
   JSON.parse(readFileSync(join(ROOT, "export.local.json"), "utf8")).website
 const site = source("website", "WEBSITE", W.repo, W.ref, W.archive)
-const chess = source("chess", "CHESS", "~/Personal/projects/chess", "HEAD", ["web/pieces"])
-const dots = source("dotfiles", "DOTFILES", "~/Personal/projects/dotfiles", "HEAD", ["immich/custom.css"])
-const vui = source("varun-ui", "VARUN_UI", "~/Personal/projects/varun-ui", "HEAD", ["decks/theme/park.js", "shell/pixel.js"])
+const chess = source("chess", "CHESS", "../chess", "HEAD", ["web/pieces"])
+const dots = source("dotfiles", "DOTFILES", "../dotfiles", "HEAD", ["immich/custom.css"])
+const vui = source("varun-ui", "VARUN_UI", "../varun-ui", "HEAD", ["decks/theme/park.js", "shell/pixel.js"])
 /** A website module's file, by its key in export.local.json. */
 const M = (key: string) => {
   if (!W.modules[key]) throw new Error(`export.local.json: no module "${key}"`)
