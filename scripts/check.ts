@@ -4,7 +4,8 @@
  *   - its size and frame count match sprites.json, and so do its colours;
  *   - the palette files agree with palette.json, and none is purple;
  *   - sheets and previews are what `make build` would make;
- *   - nothing else sits in sprites/ or previews/.
+ *   - nothing else sits in sprites/ or previews/;
+ *   - the gallery page (index.html) styles with shared tokens only and opens on a set.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
@@ -90,6 +91,14 @@ const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
 for (const dir of ["sprites", "previews"])
   for (const f of walk(join(ROOT, dir))) if (!expected.has(relative(ROOT, f))) fail(`stray file: ${relative(ROOT, f)}`)
+
+// The gallery page: its own styles use the shared tokens only, and it opens on a set of real sprites.
+const page = readFileSync(join(ROOT, "index.html"), "utf8")
+const style = page.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? ""
+for (const raw of style.match(/#[0-9a-f]{3,8}\b|\b\d*\.?\d+(px|rem|em)\b|font-family:\s*[^v\s]/gi) ?? [])
+  fail(`index.html: "${raw}" in its styles; use a shared token`)
+if (!page.includes('role="tablist"') || !/show\(byHash\(\) \?\? tabs\[0\]\)/.test(page))
+  fail("index.html: should open with the first set's tab showing")
 
 if (errors.length) {
   console.error(errors.join("\n"))

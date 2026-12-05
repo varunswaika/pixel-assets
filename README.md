@@ -6,7 +6,7 @@ Sunflowers, a small valley, chess pieces and friends, drawn pixel by pixel on on
 
 ## Try it
 
-- **Browse and download:** the gallery at <https://varunswaika.github.io/pixel-assets/> shows every set at 4x. Click a sprite to get its PNG.
+- **Browse and download:** the gallery at <https://varunswaika.github.io/pixel-assets/> shows one set at a time, up to 4x; animations hold still until you press Play. Click a sprite to get its PNG.
 - **Files:** `sprites/<set>/<name>.png` at 1x. Scale by whole numbers with nearest-neighbour (`image-rendering: pixelated` in CSS).
 - **Animations** are one strip, frames left to right. `sprites.json` gives each sprite's frame size, frame count, fps and palette colours. GIF previews are in `previews/<set>/`. A few never repeat exactly: `seam` counts the pixels that change where the strip wraps (50 at most), and `loop: false` marks the four that have no clean wrap.
 - **Sheets:** `sprites/<set>/sheet.png`, with positions in `sheet.json`.

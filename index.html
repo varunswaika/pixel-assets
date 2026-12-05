@@ -4,31 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel assets</title>
+<meta name="description" content="The site's pixel sprites on one warm palette, each free to download.">
+<meta name="color-scheme" content="light">
+<meta name="project" content="pixel-assets">
+<meta name="project-title" content="Pixel assets">
+<link rel="stylesheet" href="https://varunswaika.github.io/varun-ui/shell/shell.css">
+<script type="module" src="https://varunswaika.github.io/varun-ui/shell/shell.js"></script>
 <style>
-  :root { --cream: #fffbf0; --ink: #3b2a1a; --line: #e2c08c; }
-  body { margin: 0; padding: 32px; background: var(--cream); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-  h1 { margin: 0 0 4px; font-size: 28px; }
-  h2 { margin: 48px 0 12px; font-size: 20px; border-bottom: 2px solid var(--line); }
-  h2 small { font-weight: normal; font-size: 14px; }
-  a { color: inherit; }
-  p { margin: 0 0 8px; max-width: 70ch; }
-  img { image-rendering: pixelated; display: block; }
-  .swatches { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0; }
-  .swatches span { width: 28px; height: 28px; border: 2px solid var(--ink); }
-  .set { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
-  figure { margin: 0; max-width: 100%; overflow-x: auto; }
-  figcaption { font-size: 13px; margin-top: 4px; }
-  figure a { text-decoration: none; }
-  /* Clouds are near white: show the nature set on a soft sky so they read. */
-  .set.nature img { background: #d6eef8; }
+  /* Tokens only: every colour, size and font comes from the shared shell (or, in the site's frame, /frame.css). */
+  html { background: var(--site-color-bg); }
+  body { max-width: var(--site-page); margin: 0 auto; padding: var(--site-space-5) var(--site-gutter) var(--site-space-6); color: var(--site-color-fg); font-family: var(--site-font-body); }
+  h1 { margin: 0 0 var(--site-space-2); font: var(--site-step-1) / var(--site-leading-tight) var(--site-font-pixel); }
+  p { margin: 0 0 var(--site-space-3); max-width: var(--site-measure); }
+  .small { font-size: var(--site-step--1); color: var(--site-color-muted); }
+  img, .strip { image-rendering: pixelated; display: block; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--px-u); margin: 0 0 var(--site-space-2); padding: 0; list-style: none; }
+  .swatches li { width: var(--site-space-4); height: var(--site-space-4); box-shadow: 0 0 0 var(--site-rule-width) var(--site-color-fg); }
+
+  /* Tabs: the kit's look standalone; on the site the kit's own .pk-tabs rules take over. */
+  .pk-tabs { display: flex; flex-wrap: wrap; gap: var(--site-space-2); margin: var(--site-space-5) 0 var(--site-space-4); padding: var(--px-u); }
+  :where(.pk-tabs [role="tab"]) {
+    min-height: var(--pk-control-h, var(--site-space-6)); padding: var(--site-space-1) var(--site-space-3);
+    border: 0; border-radius: 0; background: var(--px-plate); color: var(--site-color-fg);
+    font: var(--site-step--1) / var(--site-leading-tight) var(--site-font-pixel); cursor: pointer;
+    box-shadow: 0 calc(-1 * var(--px-u)) 0 0 var(--px-frame-line), 0 var(--px-u) 0 0 var(--px-frame-line), calc(-1 * var(--px-u)) 0 0 0 var(--px-frame-line), var(--px-u) 0 0 0 var(--px-frame-line);
+  }
+  :where(.pk-tabs [role="tab"]:hover) { background: var(--px-butter); }
+  :where(.pk-tabs [role="tab"][aria-selected="true"]) {
+    background: var(--px-sunflower);
+    box-shadow: 0 calc(-1 * var(--px-u)) 0 0 var(--px-frame-drop), 0 var(--px-u) 0 0 var(--px-frame-drop), calc(-1 * var(--px-u)) 0 0 0 var(--px-frame-drop), var(--px-u) 0 0 0 var(--px-frame-drop), 0 calc(2 * var(--px-u)) 0 0 var(--px-frame-drop);
+  }
+  [role="tab"] .n { color: var(--site-color-muted); font-variant-numeric: lining-nums tabular-nums; }
+
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--site-space-2) var(--site-space-4); margin: 0 0 var(--site-space-4); }
+  .panel-head p { margin: 0; }
+  .panel-head button { margin: var(--px-u) var(--px-u) calc(3 * var(--px-u)); }
+  .px-key.pk-btn-secondary { --k: var(--px-plate); }
+  .px-key.pk-btn-secondary:hover { --k: var(--px-butter); }
+  .px-key.pk-btn-secondary[aria-pressed="true"] { --k: var(--px-blue); }
+
+  /* --cell is the widest sprite in the tab as drawn; a phone always gets three columns (two for big scenes), the sprites shrinking to fit. */
+  .grid { --least: calc(33.3% - var(--site-space-3)); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--least), max(var(--cell), var(--site-space-7))), 1fr)); gap: var(--site-space-4) var(--site-space-3); margin: 0; padding: 0; list-style: none; }
+  .grid.big { --least: calc(50% - var(--site-space-3)); }
+  figure { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; margin: 0; min-width: 0; }
+  figure a { display: flex; align-items: flex-end; text-decoration: none; }
+  figure a:hover img, figure a:hover .strip { outline: var(--px-u) solid var(--px-sunflower-mid); }
+  figure img, .strip { max-width: 100%; height: auto; }
+  /* One line per sprite: its name; the size and frame count are in the tooltip. */
+  figcaption { margin-top: var(--site-space-1); font-size: var(--site-step--1); line-height: var(--site-leading-tight); color: var(--site-color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Clouds are near white: the nature set sits on a soft sky so they read. */
+  .grid.nature img, .grid.nature .strip { background-color: var(--px-blue-soft); }
+  /* Night buildings sit on the night sky they were drawn for. */
+  .grid.night img { background-color: var(--px-blue-deep); }
 </style>
 </head>
 <body>
 <h1>Pixel assets</h1>
-<p>Sunflowers, a valley, chess pieces and small friends, all on one warm palette. Click a sprite to download it at 1x. Animations download as one strip, frames left to right.</p>
-<p>Palette: <a href="palette/palette.gpl">GIMP</a> · <a href="palette/palette.ase">Adobe</a> · <a href="palette/palette.hex">hex</a> · <a href="palette/palette.css">CSS</a> · <a href="palette/palette.json">JSON</a>. Index: <a href="sprites.json">sprites.json</a>. Art: <a href="LICENSE">CC BY 4.0</a>.</p>
-<div class="swatches" id="swatches"></div>
-<main id="sets"></main>
+<p>The sprites from this site on one warm palette. Pick a set, then click a sprite to download it at 1x.</p>
+<ul class="swatches" id="swatches" aria-label="The palette"></ul>
+<p class="small">Palette: <a href="palette/palette.gpl">GIMP</a>, <a href="palette/palette.ase">Adobe</a>, <a href="palette/palette.hex">hex</a>, <a href="palette/palette.css">CSS</a>, <a href="palette/palette.json">JSON</a>. Index: <a href="sprites.json">sprites.json</a>. Art: <a href="LICENSE">CC BY 4.0</a>.</p>
+<main id="sets">
+  <div class="pk-tabs" role="tablist" aria-label="Sets" id="tabs"></div>
+  <section role="tabpanel" id="panel" tabindex="0"></section>
+</main>
 <script type="module">
 const [palette, index] = await Promise.all(["palette/palette.json", "sprites.json"].map((u) => fetch(u).then((r) => r.json())))
 const el = (tag, props = {}, ...kids) => {
@@ -36,21 +75,109 @@ const el = (tag, props = {}, ...kids) => {
   e.append(...kids)
   return e
 }
-for (const p of palette) document.getElementById("swatches").append(el("span", { title: `${p.name} ${p.hex}`, style: `background:${p.hex}` }))
-const sets = [...new Set(index.sprites.map((s) => s.set))]
-for (const set of sets) {
-  const sprites = index.sprites.filter((s) => s.set === set)
-  const head = el("h2", { id: set }, `${set} `, el("small", {}, `${sprites.length} · `, el("a", { href: `sprites/${set}/sheet.png`, download: "" }, "sheet")))
-  const grid = el("div", { className: `set ${set}` })
-  for (const s of sprites) {
-    const [w, h] = s.size
-    const src = s.frames > 1 ? `previews/${set}/${s.name}.gif` : s.file
-    const img = el("img", { src, width: w * 4, height: h * 4, alt: s.name, loading: "lazy" })
-    const info = `${s.name} ${w}×${h}${s.frames > 1 ? ` · ${s.frames} frames` : ""}`
-    grid.append(el("figure", {}, el("a", { href: s.file, download: `${set}-${s.name}.png`, title: `Download ${s.name}.png` }, img), el("figcaption", {}, info)))
-  }
-  document.getElementById("sets").append(head, grid)
+for (const p of palette) document.getElementById("swatches").append(el("li", { title: `${p.name} ${p.hex}`, style: `background:${p.hex}` }))
+
+// Each set is one tab, and the two biggest are split so no tab is a long wall:
+// the valley's night buildings, and the scenes by kind (project-, atlas-, art-).
+const LABELS = { sunflowers: "Sunflowers", nature: "Nature", valley: "Valley", "valley-night": "Night", chess: "Chess", ui: "Icons", security: "Security", desk: "Desk", cast: "Cast", "scenes-project": "Scenes", "scenes-atlas": "Atlas", "scenes-art": "Project art" }
+const part = (s) => s.set === "valley" && s.name.endsWith("-night") ? "valley-night" : s.set === "scenes" ? `scenes-${s.name.split("-")[0]}` : s.set
+const tabs = []
+for (const s of index.sprites) {
+  const id = part(s)
+  let tab = tabs.find((t) => t.id === id)
+  if (!tab) tabs.push(tab = { id, set: s.set, label: LABELS[id] ?? id, sprites: [], night: id === "valley-night" })
+  tab.sprites.push(s)
 }
+const order = Object.keys(LABELS)
+tabs.sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99))
+
+/** The whole-number scale that fits a sprite in a small cell, from 1x to 4x. */
+const fits = ([w, h]) => Math.max(1, Math.min(4, Math.floor(Math.min(256 / w, 160 / h))))
+/** One scale for a whole tab, so its sprites keep their sizes relative to one another; only sprites too big for it drop lower. */
+const tabScale = (sprites) => Math.min(...sprites.map((s) => fits(s.size)).filter((k) => k > 1), 4)
+const scaleOf = (size) => Math.min(fits(size), current.scale)
+for (const tab of tabs) {
+  tab.scale = tabScale(tab.sprites)
+}
+
+const panel = document.getElementById("panel")
+const list = document.getElementById("tabs")
+let playing = false
+let current
+
+function figure(s) {
+  const [w, h] = s.size
+  const k = scaleOf(s.size)
+  const still = s.frames > 1
+    // An animation shows its first frame until Play: nothing moves before the reader asks.
+    ? el("span", { className: "strip", role: "img", ariaLabel: s.name, style: `width:${w * k}px;aspect-ratio:${w}/${h};background-size:${s.frames * 100}% 100%;background-image:url(${s.file})` })
+    : el("img", { src: s.file, width: w * k, height: h * k, alt: s.name })
+  if (s.frames > 1) still.dataset.gif = `previews/${s.set}/${s.name}.gif`
+  const info = `${s.name}, ${w}×${h}${s.frames > 1 ? `, ${s.frames} frames` : ""}`
+  return el("li", {}, el("figure", {},
+    el("a", { href: s.file, download: `${s.set}-${s.name}.png`, title: `Download ${info}` }, still),
+    el("figcaption", { title: info }, s.name)))
+}
+
+function animate(on) {
+  playing = on
+  for (const node of panel.querySelectorAll(".strip")) {
+    node.style.backgroundImage = `url(${on ? node.dataset.gif : node.closest("a").getAttribute("href")})`
+    node.style.backgroundSize = on ? "100% 100%" : `${Number(node.closest("li").dataset.frames) * 100}% 100%`
+  }
+}
+
+function show(tab, focus = false) {
+  current = tab
+  for (const b of list.children) {
+    const on = b.dataset.id === tab.id
+    b.setAttribute("aria-selected", String(on))
+    b.tabIndex = on ? 0 : -1
+    if (on && focus) b.focus()
+  }
+  panel.setAttribute("aria-labelledby", `tab-${tab.id}`)
+  const moving = tab.sprites.some((s) => s.frames > 1)
+  const head = el("div", { className: "panel-head" },
+    el("p", { className: "small" }, `${tab.sprites.length} sprites. `, el("a", { href: `sprites/${tab.set}/sheet.png`, download: "" }, "Download the sheet")))
+  if (moving) {
+    const play = el("button", { type: "button", className: "px-key pk-btn pk-btn-secondary" }, "Play the animations")
+    play.setAttribute("aria-pressed", "false")
+    play.addEventListener("click", () => {
+      animate(!playing)
+      play.setAttribute("aria-pressed", String(playing))
+      play.textContent = playing ? "Stop the animations" : "Play the animations"
+    })
+    head.append(play)
+  }
+  const cell = Math.max(...tab.sprites.map((s) => s.size[0] * scaleOf(s.size)))
+  const grid = el("ul", { className: `grid ${tab.set}${tab.night ? " night" : ""}${cell > 160 ? " big" : ""}`, style: `--cell:${cell}px` })
+  for (const s of tab.sprites) {
+    const item = figure(s)
+    item.dataset.frames = String(s.frames)
+    grid.append(item)
+  }
+  playing = false
+  panel.replaceChildren(head, grid)
+  history.replaceState(null, "", `#${tab.id}`)
+}
+
+for (const tab of tabs) {
+  const b = el("button", { type: "button", id: `tab-${tab.id}`, role: "tab" }, `${tab.label} `, el("span", { className: "n" }, String(tab.sprites.length)))
+  b.dataset.id = tab.id
+  b.setAttribute("aria-controls", "panel")
+  b.addEventListener("click", () => show(tab))
+  list.append(b)
+}
+list.addEventListener("keydown", (e) => {
+  const at = tabs.indexOf(current)
+  const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key]
+  if (to === undefined) return
+  e.preventDefault()
+  show(tabs[(to + tabs.length) % tabs.length], true)
+})
+const byHash = () => tabs.find((t) => `#${t.id}` === location.hash)
+addEventListener("hashchange", () => byHash() && show(byHash()))
+show(byHash() ?? tabs[0])
 </script>
 </body>
 </html>
