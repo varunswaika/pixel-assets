@@ -1,0 +1,383 @@
+{
+ "frame": "x, y, w, h of frame 0",
+ "sprites": {
+  "brahmagupta-idle": [
+   2,
+   2,
+   48,
+   46
+  ],
+  "brahmagupta-write": [
+   52,
+   2,
+   48,
+   46
+  ],
+  "brahmagupta-think": [
+   102,
+   2,
+   48,
+   46
+  ],
+  "brahmagupta-joy": [
+   152,
+   2,
+   48,
+   46
+  ],
+  "brahmagupta-point": [
+   202,
+   2,
+   48,
+   46
+  ],
+  "khwarizmi-idle": [
+   252,
+   2,
+   48,
+   46
+  ],
+  "khwarizmi-write": [
+   302,
+   2,
+   48,
+   46
+  ],
+  "khwarizmi-think": [
+   352,
+   2,
+   48,
+   46
+  ],
+  "khwarizmi-joy": [
+   402,
+   2,
+   48,
+   46
+  ],
+  "khwarizmi-point": [
+   452,
+   2,
+   48,
+   46
+  ],
+  "pascal-idle": [
+   502,
+   2,
+   48,
+   46
+  ],
+  "pascal-write": [
+   552,
+   2,
+   48,
+   46
+  ],
+  "pascal-think": [
+   602,
+   2,
+   48,
+   46
+  ],
+  "pascal-joy": [
+   652,
+   2,
+   48,
+   46
+  ],
+  "pascal-point": [
+   702,
+   2,
+   48,
+   46
+  ],
+  "fermat-idle": [
+   752,
+   2,
+   48,
+   46
+  ],
+  "fermat-write": [
+   802,
+   2,
+   48,
+   46
+  ],
+  "fermat-think": [
+   852,
+   2,
+   48,
+   46
+  ],
+  "fermat-joy": [
+   902,
+   2,
+   48,
+   46
+  ],
+  "fermat-point": [
+   2,
+   100,
+   48,
+   46
+  ],
+  "lovelace-idle": [
+   52,
+   100,
+   48,
+   46
+  ],
+  "lovelace-write": [
+   102,
+   100,
+   48,
+   46
+  ],
+  "lovelace-think": [
+   152,
+   100,
+   48,
+   46
+  ],
+  "lovelace-joy": [
+   202,
+   100,
+   48,
+   46
+  ],
+  "lovelace-point": [
+   252,
+   100,
+   48,
+   46
+  ],
+  "cantor-idle": [
+   302,
+   100,
+   48,
+   46
+  ],
+  "cantor-write": [
+   352,
+   100,
+   48,
+   46
+  ],
+  "cantor-think": [
+   402,
+   100,
+   48,
+   46
+  ],
+  "cantor-joy": [
+   452,
+   100,
+   48,
+   46
+  ],
+  "cantor-point": [
+   502,
+   100,
+   48,
+   46
+  ],
+  "scene-konigsberg": [
+   552,
+   50,
+   168,
+   96
+  ],
+  "scene-desk": [
+   722,
+   50,
+   168,
+   96
+  ],
+  "scene-euler-page": [
+   2,
+   148,
+   168,
+   96
+  ],
+  "scene-graph-page": [
+   172,
+   148,
+   168,
+   96
+  ],
+  "scene-graph-full": [
+   342,
+   148,
+   168,
+   96
+  ],
+  "scene-room-puzzled": [
+   512,
+   148,
+   168,
+   96
+  ],
+  "scene-room-writing": [
+   682,
+   148,
+   168,
+   96
+  ],
+  "scene-room-eureka": [
+   2,
+   246,
+   168,
+   96
+  ],
+  "scene-ujjain-idle": [
+   172,
+   246,
+   168,
+   96
+  ],
+  "scene-ujjain-write": [
+   342,
+   246,
+   168,
+   96
+  ],
+  "scene-ujjain-think": [
+   512,
+   246,
+   168,
+   96
+  ],
+  "scene-ujjain-point": [
+   682,
+   246,
+   168,
+   96
+  ],
+  "scene-baghdad-idle": [
+   2,
+   344,
+   168,
+   96
+  ],
+  "scene-baghdad-write": [
+   172,
+   344,
+   168,
+   96
+  ],
+  "scene-baghdad-think": [
+   342,
+   344,
+   168,
+   96
+  ],
+  "scene-baghdad-joy": [
+   512,
+   344,
+   168,
+   96
+  ],
+  "scene-pascal-think": [
+   682,
+   344,
+   168,
+   96
+  ],
+  "scene-pascal-write": [
+   2,
+   442,
+   168,
+   96
+  ],
+  "scene-pascal-joy": [
+   172,
+   442,
+   168,
+   96
+  ],
+  "scene-fermat-write": [
+   342,
+   442,
+   168,
+   96
+  ],
+  "scene-fermat-point": [
+   512,
+   442,
+   168,
+   96
+  ],
+  "scene-lovelace-idle": [
+   682,
+   442,
+   168,
+   96
+  ],
+  "scene-lovelace-write": [
+   2,
+   540,
+   168,
+   96
+  ],
+  "scene-lovelace-think": [
+   172,
+   540,
+   168,
+   96
+  ],
+  "scene-lovelace-joy": [
+   342,
+   540,
+   168,
+   96
+  ],
+  "scene-cantor-idle": [
+   512,
+   540,
+   168,
+   96
+  ],
+  "scene-cantor-write": [
+   682,
+   540,
+   168,
+   96
+  ],
+  "scene-cantor-point": [
+   2,
+   638,
+   168,
+   96
+  ],
+  "scene-cantor-think": [
+   172,
+   638,
+   168,
+   96
+  ],
+  "scene-dust": [
+   342,
+   638,
+   168,
+   96
+  ],
+  "scene-sand": [
+   512,
+   638,
+   168,
+   96
+  ],
+  "scene-paper": [
+   682,
+   638,
+   168,
+   96
+  ],
+  "scene-chalk": [
+   2,
+   736,
+   168,
+   96
+  ]
+ }
+}

@@ -54,7 +54,7 @@ function source(name: string, env: string, path: string, ref: string, paths: str
   const commit = execFileSync("git", ["-C", repo, "rev-parse", `${process.env[`${env}_REF`] || ref}^{commit}`], {
     encoding: "utf8",
   }).trim()
-  const dir = join(work, name)
+  const dir = join(work, `${name}-${commit.slice(0, 7)}`)
   mkdirSync(dir)
   const tar = execFileSync("git", ["-C", repo, "archive", commit, ...paths], { maxBuffer: 1 << 28 })
   execFileSync("tar", ["-x", "-C", dir], { input: tar })
@@ -62,9 +62,11 @@ function source(name: string, env: string, path: string, ref: string, paths: str
   return { repo: remote.replace(/^git@github\.com:/, "github.com/").replace(/^https:\/\//, "").replace(/\.git$/, ""), name, commit, dir }
 }
 
-const W: { repo: string; ref: string; archive: string[]; alias: string; banners: string; modules: Record<string, string> } =
+const W: { repo: string; ref: string; maths_ref?: string; archive: string[]; alias: string; banners: string; modules: Record<string, string> } =
   JSON.parse(readFileSync(join(ROOT, "export.local.json"), "utf8")).website
 const site = source("website", "WEBSITE", W.repo, W.ref, W.archive)
+// The mathematicians were drawn later than the pin above: their own pin.
+const msite = source("website", "WEBSITE_MATHS", W.repo, W.maths_ref ?? W.ref, W.archive)
 const chess = source("chess", "CHESS", "../chess", "HEAD", ["web/pieces"])
 const dots = source("dotfiles", "DOTFILES", "../dotfiles", "HEAD", ["immich/custom.css"])
 const vui = source("varun-ui", "VARUN_UI", "../varun-ui", "HEAD", ["decks/theme/park.js", "shell/pixel.js"])
@@ -110,6 +112,9 @@ const atlas = await px("scenes")
 const mapIcons = await px("mapIcons")
 const mapWorld = await px("mapWorld")
 const { SECURITY_ICONS } = await px("security")
+const mpx = (key: string) => import(pathToFileURL(join(msite.dir, M(key))).href)
+const people = await mpx("mathPeople")
+const maths = await mpx("mathScenes")
 // The shell's colour names. pixel.js needs a browser, so read the table as text.
 const SHELL = Object.fromEntries(
   [...readFileSync(join(vui.dir, "shell/pixel.js"), "utf8").match(/export const PALETTE = \{([^}]*)\}/)![1].matchAll(/(\w+): "(#[0-9a-f]{6})"/g)].map(
@@ -331,6 +336,30 @@ for (const id of Object.keys(projects.projectArt))
     file: M("projects"),
   })
 
+// The mathematicians: six stylised figures in five poses, and the stories' scenes.
+{
+  const file = M("mathPeople")
+  for (const who of ["BRAHMAGUPTA", "KHWARIZMI", "PASCAL", "FERMAT", "LOVELACE", "CANTOR"])
+    for (const mood of ["idle", "write", "think", "joy", "point"])
+      add({
+        set: "mathematicians",
+        name: `${who.toLowerCase()}-${mood}`,
+        ...frames((f) => {
+          const p = new Pix(48, 46)
+          people.figure(p, 18, 46, people[who], mood, f)
+          return p
+        }, 40),
+        fps: 10,
+        source: msite,
+        file,
+      })
+  for (const id of Object.keys(maths.SCENES)) {
+    const p = new Pix(maths.W, maths.H)
+    maths.SCENES[id](p, 1, 0)
+    add({ set: "mathematicians", name: `scene-${id}`, frames: [p], source: msite, file: M("mathScenes") })
+  }
+}
+
 // ---------- the palette ----------
 
 /**
@@ -434,7 +463,7 @@ const entries = out.map((s) => {
 writeFileSync(join(ROOT, "sprites.json"), `${JSON.stringify({ sprites: entries }, null, 1)}\n`)
 // The full map, repository and file for every sprite, stays local (gitignored):
 // some sources are private.
-const sources = Object.fromEntries([site, chess, dots, vui].map((s) => [s.name, { repo: s.repo, commit: s.commit }]))
+const sources = Object.fromEntries([site, msite, chess, dots, vui].map((s) => [s === msite ? "website-maths" : s.name, { repo: s.repo, commit: s.commit }]))
 const files = Object.fromEntries(out.map((s) => [`${s.set}/${s.name}`, `${s.source.name}:${s.file}`]))
 writeFileSync(join(ROOT, "sources.local.json"), `${JSON.stringify({ sources, sprites: files }, null, 1)}\n`)
 

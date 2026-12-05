@@ -79,7 +79,7 @@ for (const p of palette) document.getElementById("swatches").append(el("li", { t
 
 // Each set is one tab, and the two biggest are split so no tab is a long wall:
 // the valley's night buildings, and the scenes by kind (project-, atlas-, art-).
-const LABELS = { sunflowers: "Sunflowers", nature: "Nature", valley: "Valley", "valley-night": "Night", chess: "Chess", ui: "Icons", security: "Security", desk: "Desk", cast: "Cast", "scenes-project": "Scenes", "scenes-atlas": "Atlas", "scenes-art": "Project art" }
+const LABELS = { sunflowers: "Sunflowers", nature: "Nature", valley: "Valley", "valley-night": "Night", chess: "Chess", ui: "Icons", security: "Security", mathematicians: "Mathematicians", desk: "Desk", cast: "Cast", "scenes-project": "Scenes", "scenes-atlas": "Atlas", "scenes-art": "Project art" }
 const part = (s) => s.set === "valley" && s.name.endsWith("-night") ? "valley-night" : s.set === "scenes" ? `scenes-${s.name.split("-")[0]}` : s.set
 const tabs = []
 for (const s of index.sprites) {

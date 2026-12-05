@@ -13,7 +13,7 @@ Sunflowers, a small valley, chess pieces and friends, drawn pixel by pixel on on
 - **Palette:** `palette/` has it for GIMP and Aseprite (`.gpl`), Adobe (`.ase`), Lospec (`.hex`), CSS custom properties and JSON.
 - **Fonts:** none here. For text that matches, use [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) or [crisptex](https://github.com/varunswaika/crisptex), both under the SIL Open Font License.
 
-Sets: sunflowers, valley, chess, desk, cast, nature, ui, security and scenes.
+Sets: sunflowers, valley, chess, desk, cast, nature, ui, security, scenes and mathematicians.
 
 ## Build and test
 
