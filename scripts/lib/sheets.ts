@@ -1,7 +1,7 @@
 /**
  * Everything made from the 1x sprites: each set's sheet, the 4x previews,
  * the GIFs and the hero image. build() returns the files as bytes, so
- * `make sheets` writes them and `make check` can see they are up to date.
+ * `make build` writes them and `make check` can see they are up to date.
  */
 import { readFileSync } from "node:fs"
 import { join } from "node:path"

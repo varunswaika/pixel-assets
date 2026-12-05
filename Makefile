@@ -1,12 +1,12 @@
-# check: the committed art is sound. sheets: rebuild previews from sprites/.
+# check: the committed art is sound. build: rebuild sheets and previews from sprites/.
 # export: render the art again from its sources (needs local clones; see scripts/export.ts).
 NODE ?= node
 
-.PHONY: check sheets export
+.PHONY: build check export
+build:
+	$(NODE) scripts/sheets.ts
 check:
 	$(NODE) scripts/check.ts
-sheets:
-	$(NODE) scripts/sheets.ts
 export:
 	$(NODE) scripts/export.ts
 	$(NODE) scripts/sheets.ts

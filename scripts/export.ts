@@ -23,7 +23,7 @@
  *     "modules": { <key used below>: <file.ts>, ... } } }
  * WEBSITE and WEBSITE_REF override its repo and ref.
  *
- * Then run `make sheets` for the sheets, previews and GIFs.
+ * Then run `make build` for the sheets, previews and GIFs.
  */
 import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"

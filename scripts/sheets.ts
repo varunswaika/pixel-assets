@@ -1,4 +1,4 @@
-/** Rebuilds the sheets, previews, GIFs and hero from the 1x sprites. Usage: make sheets */
+/** Rebuilds the sheets, previews, GIFs and hero from the 1x sprites. Usage: make build */
 import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { build, ROOT } from "./lib/sheets.ts"

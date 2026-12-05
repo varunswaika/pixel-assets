@@ -3,7 +3,7 @@
  *   - every sprite PNG uses palette colours only, fully opaque or fully clear;
  *   - its size and frame count match sprites.json, and so do its colours;
  *   - the palette files agree with palette.json, and none is purple;
- *   - sheets and previews are what `make sheets` would make;
+ *   - sheets and previews are what `make build` would make;
  *   - nothing else sits in sprites/ or previews/.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs"
@@ -83,7 +83,7 @@ for (const [path, bytes] of built) {
     have = readFileSync(join(ROOT, path))
   } catch {}
   const ok = have && (path.endsWith(".png") ? samePng(have, bytes) : have.equals(bytes))
-  if (!ok) fail(`${path} is out of date: run make sheets`)
+  if (!ok) fail(`${path} is out of date: run make build`)
 }
 
 const walk = (dir: string): string[] =>
